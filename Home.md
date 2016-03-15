@@ -32,9 +32,9 @@ Git仓库目录是Git用来保存项目的元数据和对象数据库的地方�
 之后就进入项目目录，运行项目中的构建脚本，然后就可以熟悉代码，展开具体工作了。
 
 当然，有的时候，有一个新项目是由你发起的，你要将初始化的项目工程放到 Git 版本仓库中：
-    $ mkdir gittest
-    $ cd gittest
-    $ git init
+    $ mkdir gittest  
+    $ cd gittest  
+    $ git init  
     $ touch README.md
     $ git add README.md
     $ git commit
