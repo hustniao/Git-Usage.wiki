@@ -35,9 +35,9 @@ Git仓库目录是Git用来保存项目的元数据和对象数据库的地方�
     $mkdir gittest  
     $cd gittest  
     $git init  
-    $touch README.md
-    $git add README.md
-    $git commit
+    $touch README.md  
+    $git add README.md  
+    $git commit  
 
 Git 是分布式的版本控制系统，所以刚才的操作，算是已经在你本地版本控制起来了，为了推送本地仓库到远程仓库，就还得执行：
 
