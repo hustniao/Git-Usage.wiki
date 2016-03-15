@@ -26,15 +26,21 @@ Git仓库目录是Git用来保存项目的元数据和对象数据库的地方�
 ## 程序员场景介绍Git用法
 ### 场景一.新手上路
 当你新加入某个团队，参与到一个项目中。现在，你需要获取项目代码，这个时候一般你需要克隆一份项目代码，下面都以 GitHub 上的项目地址为例：
+
 `$ git clone git@github.com:hustniao/Git-Usage.git`
+
 之后就进入项目目录，运行项目中的构建脚本，然后就可以熟悉代码，展开具体工作了。
+
 当然，有的时候，有一个新项目是由你发起的，你要将初始化的项目工程放到 Git 版本仓库中：
+
 `$ mkdir gittest`
 `$ cd gittest`
 `$ git init`
 `$ touch README.md`
 `$ git add README.md`
 `$ git commit`
+
 Git 是分布式的版本控制系统，所以刚才的操作，算是已经在你本地版本控制起来了，为了推送本地仓库到远程仓库，就还得执行：
+
 `$ git remote add origin git@github.com:hustniao/Git-Usage.git`
 `$ git push -u origin master`
