@@ -41,5 +41,5 @@ Git仓库目录是Git用来保存项目的元数据和对象数据库的地方�
 
 Git 是分布式的版本控制系统，所以刚才的操作，算是已经在你本地版本控制起来了，为了推送本地仓库到远程仓库，就还得执行：
 
-`$ git remote add origin git@github.com:hustniao/Git-Usage.git`
-`$ git push -u origin master`
+`$ git remote add origin git@github.com:hustniao/Git-Usage.git`  
+`$ git push -u origin master`  
