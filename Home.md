@@ -4,6 +4,12 @@ Git 有三种状态，你的文件可能处于其中之一：已提交（committ
 由此引入 Git 项目的三个工作区域的概念：Git 仓库、工作目录以及暂存区域。
 ![](https://github.com/hustniao/Git-Usage/blob/master/git1.png)
 
+对上图中的专有名词进行说明：
+    Workspace：工作区
+    Index / Stage：暂存区
+    Repository：仓库区（或本地仓库）
+    Remote：远程仓库
+
 Git 仓库目录是 Git 用来保存项目的元数据和对象数据库的地方。 这是 Git 中最重要的部分，从其它计算机克隆仓库时，拷贝的就是这里的数据。
 
 工作目录是对项目的某个版本独立提取出来的内容。 这些从 Git 仓库的压缩数据库中提取出来的文件，放在磁盘上供你使用或修改。
