@@ -58,7 +58,7 @@ Git 是分布式的版本控制系统，所以刚才的操作，算是已经在�
 </pre>
 * 更新方法三：
 
-  <code>$ git pull  # 效果等同于fetch+merge ;懒得理解 fetch 和 merge 就直接 pull 吧</code> 
+  <pre>$ git pull  # 效果等同于fetch+merge ;懒得理解 fetch 和 merge 就直接 pull 吧</pre> 
 
 注解
 git pull --rebase 相当于是前面的方式二的合集
