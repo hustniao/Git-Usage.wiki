@@ -32,36 +32,42 @@ Git仓库目录是Git用来保存项目的元数据和对象数据库的地方�
 之后就进入项目目录，运行项目中的构建脚本，然后就可以熟悉代码，展开具体工作了。
 
 当然，有的时候，有一个新项目是由你发起的，你要将初始化的项目工程放到 Git 版本仓库中：
-`    $ mkdir gittest  `  
+<pre>
+    `$ mkdir gittest  `  
     `$ cd gittest  `  
     `$ git init  `  
     `$ touch README.md  `  
     `$ git add README.md  `  
     `$ git commit  `  
+</pre>
 
 Git 是分布式的版本控制系统，所以刚才的操作，算是已经在你本地版本控制起来了，为了推送本地仓库到远程仓库，就还得执行：
-
+<pre>
 `$ git remote add origin git@github.com:hustniao/Git-Usage.git`  
 `$ git push -u origin master`  
+</pre>
 ### 场景二.更新
 开始一天的工作，第一步先要更新自己的工作目录：
+<pre>
   `cd myproject`  
   `git checkout develop  //在develop下开发`  
+</pre>
 * 更新方法一：
-
+<pre>
   `$ git fetch --all  # 从远程仓库获取所有分支的代码变更`  
-  `$ git merge`  
+  `$ git merge` 
+</pre> 
 * 更新方法二：
 <pre>
   `$ git fetch --all`  
   `$ git rebase  # 默认就衍合 develop 分支的代码了`  
 </pre>
 * 更新方法三：
-
   <pre>$ git pull  # 效果等同于fetch+merge ;懒得理解 fetch 和 merge 就直接 pull 吧</pre> 
-
+<pre>
 注解
 git pull --rebase 相当于是前面的方式二的合集
 有关 “fetch + merge” VS “fetch + rebase” VS pull 的差异后续单独写一篇文章说明
 这里说的三种方式，可能每个人或团队都有自己的习惯吧
 想了解 Git 中的“衍合”，可以实践下这个文档：Git-分支-分支的衍合
+</pre>
