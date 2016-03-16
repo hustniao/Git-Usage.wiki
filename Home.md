@@ -71,3 +71,34 @@ git pull --rebase 相当于是前面的方式二的合集
 这里说的三种方式，可能每个人或团队都有自己的习惯吧
 想了解 Git 中的“衍合”，可以实践下这个文档：Git-分支-分支的衍合
 </pre>
+
+### 场景三 修改
+可能你写了一个新的模块，需要纳入项目的版本控制：
+<pre>$ git add tools.py</pre>
+
+可能你发现某个模块已经陈旧了，不再使用了：
+<pre>$ git rm utils.py</pre>
+可能你发现一个模块的命名不太合理，需要改名：
+<pre>$ git mv model.py models.py</pre>
+可能你要创建一个新的较大的模块，需要归档为目录的方式：
+<pre>
+$ mkdir groups
+$ touch groups/__init__.py
+$ git add groups/__init__.py
+</pre>
+注解
+Git 不支持空文件加加入版本控制，非得必要咋办，后续的其它场景会简单说明下
+
+可能你发现要写的模块代码布局类似于旧的模块，直接复制个代码模版：
+<pre>
+$ cp users/tests.py groups/tests.py
+$ git add groups/tests.py
+</pre>
+### 场景四 检查
+忙碌的一天过去了，或者一个任务完成了，这个时候一般会将你的工作成果，也就是代码更新到版本仓库（分为本地版本仓库和远程版本仓库）。
+习惯上会先检查下修改状态：
+<pre>$ git status</pre>
+看到一些 Git 状态信息，确认是修改了哪些文件，之后一般会自己 code review 一下代码的改动，可能有的人会习惯直接用 Git 方式来查看：
+<pre>$ git diff</pre>
+这里的 diff 只是查看其中“工作目录”和“暂存区域”的区别。要查看“暂存区域”和“本地仓库”的区别，可以用：
+<pre>$ git diff --staged  # 或 git diff --cached</pre>
