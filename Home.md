@@ -52,9 +52,10 @@ Git 是分布式的版本控制系统，所以刚才的操作，算是已经在�
   `$ git fetch --all  # 从远程仓库获取所有分支的代码变更`  
   `$ git merge`  
 * 更新方法二：
-
+<pre>
   `$ git fetch --all`  
   `$ git rebase  # 默认就衍合 develop 分支的代码了`  
+</pre>
 * 更新方法三：
 
   `$ git pull  # 效果等同于fetch+merge ;懒得理解 fetch 和 merge 就直接 pull 吧`  
