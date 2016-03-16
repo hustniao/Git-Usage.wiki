@@ -47,13 +47,13 @@ Git 是分布式的版本控制系统，所以刚才的操作，算是已经在�
 开始一天的工作，第一步先要更新自己的工作目录：
   `cd myproject`  
   `git checkout develop  //在develop下开发`  
-更新方法一：
+* 更新方法一：
   `$ git fetch --all  # 从远程仓库获取所有分支的代码变更`  
   `$ git merge`  
-更新方法二：
+* 更新方法二：
   `$ git fetch --all`  
   `$ git rebase  # 默认就衍合 develop 分支的代码了`  
-更新方法三：
+* 更新方法三：
   `$ git pull  # 效果等同于fetch+merge ;懒得理解 fetch 和 merge 就直接 pull 吧`  
 
 注解
