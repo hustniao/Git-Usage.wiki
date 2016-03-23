@@ -1,6 +1,11 @@
 # Git 使用介绍
 ## Git简介
-Git 有三种状态，你的文件可能处于其中之一：已提交（committed）、已修改（modified）和已暂存（staged）。 已提交表示数据已经安全的保存在本地数据库中。 已修改表示修改了文件，但还没保存到数据库中。 已暂存表示对一个已修改文件的当前版本做了标记，使之包含在下次提交的快照中。
+目前在做项目中，遇到一些与git相关的问题，解决后加深了对git的理解。现在整理出来分享下。
+Git是干啥的，这个就不再赘述了。看门见山地介绍下。
+Git 有三种状态，你的文件可能处于其中之一：
+* 已提交（committed）已提交表示数据已经安全的保存在本地数据库中。 
+* 已修改（modified）已修改表示修改了文件，但还没保存到数据库中。 
+* 已暂存（staged）已暂存表示对一个已修改文件的当前版本做了标记，使之包含在下次提交的快照中。
 
 由此引入 Git 项目的四个工作区域的概念：Git本地仓库、Git远程仓库、工作目录以及暂存区域。
 ![](https://github.com/hustniao/Git-Usage/blob/master/git1.png)
@@ -60,7 +65,7 @@ Git 是分布式的版本控制系统，所以刚才的操作，算是已经在�
 * 更新方法二：
 <pre>
   `$ git fetch --all`  
-  `$ git rebase  # 默认就衍合 develop 分支的代码了`  
+  `$ git rebase  `  
 </pre>
 * 更新方法三：
   <pre>$ git pull  # 效果等同于fetch+merge ;懒得理解 fetch 和 merge 就直接 pull 吧</pre> 
@@ -68,8 +73,7 @@ Git 是分布式的版本控制系统，所以刚才的操作，算是已经在�
 注解
 git pull --rebase 相当于是前面的方式二的合集
 有关 “fetch + merge” VS “fetch + rebase” VS pull 的差异后续单独写一篇文章说明
-这里说的三种方式，可能每个人或团队都有自己的习惯吧
-想了解 Git 中的“衍合”，可以实践下这个文档：Git-分支-分支的衍合
+这里说的三种方式，可能每个人或团队都有自己的习惯吧，反正我比较懒，直接pull。
 </pre>
 
 ### 场景三 修改
@@ -80,28 +84,19 @@ git pull --rebase 相当于是前面的方式二的合集
 <pre>$ git rm utils.py</pre>
 可能你发现一个模块的命名不太合理，需要改名：
 <pre>$ git mv model.py models.py</pre>
-可能你要创建一个新的较大的模块，需要归档为目录的方式：
-<pre>
-$ mkdir groups
-$ touch groups/__init__.py
-$ git add groups/__init__.py
-</pre>
-注解
-Git 不支持空文件加加入版本控制，非得必要咋办，后续的其它场景会简单说明下
 
-可能你发现要写的模块代码布局类似于旧的模块，直接复制个代码模版：
-<pre>
-$ cp users/tests.py groups/tests.py
-$ git add groups/tests.py
-</pre>
 ### 场景四 检查
-忙碌的一天过去了，或者一个任务完成了，这个时候一般会将你的工作成果，也就是代码更新到版本仓库（分为本地版本仓库和远程版本仓库）。
-习惯上会先检查下修改状态：
+当你忙了一天，完成了工作成果。这个时候需要提交，也就是代码更新到版本仓库（分为本地版本仓库和远程版本仓库）。
+为了安全起见，一般都check下本次的修改点：
 <pre>$ git status</pre>
-看到一些 Git 状态信息，确认是修改了哪些文件，之后一般会自己 code review 一下代码的改动，可能有的人会习惯直接用 Git 方式来查看：
+看到一些 Git 状态信息，确认是修改了哪些文件，之后一般会自己 code review 一下代码的改动。
+我习惯直接用:
 <pre>$ git diff</pre>
 这里的 diff 只是查看其中“工作目录”和“暂存区域”的区别。要查看“暂存区域”和“本地仓库”的区别，可以用：
 <pre>$ git diff --staged  # 或 git diff --cached</pre>
+也可以直接对比本地与远程某一次提交的差异：
+<pre>git diff commit-hash filename</rep>
+其中commit-hash是你要比较的某一次commit的hash code。filename为要比较的文件
 ### 场景五 取消修改
 当你 code review 完后，发现有些改动不满意你可能会进行取消这些修改的操作。
 如果还没 add，那么可以：
