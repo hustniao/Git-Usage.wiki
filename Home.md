@@ -102,3 +102,11 @@ $ git add groups/tests.py
 <pre>$ git diff</pre>
 这里的 diff 只是查看其中“工作目录”和“暂存区域”的区别。要查看“暂存区域”和“本地仓库”的区别，可以用：
 <pre>$ git diff --staged  # 或 git diff --cached</pre>
+### 场景五 取消修改
+当你 code review 完后，发现有些改动不满意你可能会进行取消这些修改的操作。
+如果还没 add，那么可以：
+<pre>$ git checkout -- main.py</pre>
+如果已经 add 了，但还没 commit，那么可以：
+<pre>$ git reset HEAD main.py</pre>
+如果已经commit+push了
+<pre>$ git revert HEAD 取消上一次提交</pre>
